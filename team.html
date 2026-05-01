@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Staff - L'ELITE</title>
+    <link rel="stylesheet" href="dark.css">
+    <style>/* Reset & Base Styles */
+* { 
+    box-sizing: border-box; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    margin: 0; 
+    padding: 0; 
+}
+body { 
+    padding: 20px; 
+    background-color: #121212; 
+    color: #e0e0e0; 
+    transition: 0.4s ease; 
+}
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    width: 100%;
+    margin-bottom: 10px; /* مسافة بين الهيدر والكارد */
+}
+
+header img {
+    width: 150px;
+    filter: brightness(1.5); /* تفتيح اللوجو ليظهر بوضوح */
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 15px; /* مسافات متساوية بين الروابط */
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #ffffff; /* تغيير اللون للأبيض ليناسب الخلفية */
+    font-weight: bold;
+    padding: 10px 15px;
+    transition: background-color 0.3s, color 0.3s;
+    font-family: sans-serif; /* تغيير الخط هنا لتسهيل القراءة */
+}
+
+nav ul li a:hover {
+    background-color: #ff7023;
+    color: white;
+    border-radius: 5px;
+}
+
+/* Container */
+.container { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 25px; 
+    justify-content: center; 
+    max-width: 1400px; 
+    margin: 0 auto; 
+}
+
+/* Staff Card */
+.staff-card { 
+    background: #1e1e1e;
+    color: #ffffff;
+    border-radius: 15px; 
+    padding: 25px; 
+    width: 100%; 
+    max-width: 300px; 
+    text-align: center; 
+    border-top: 5px solid #ffa94d; 
+    transition: transform 0.3s, box-shadow 0.3s; 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.staff-card:hover { 
+    transform: translateY(-8px); 
+    box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+}
+
+/* Staff Image */
+.staff-img-container { 
+    width: 100px; 
+    height: 100px; 
+    border-radius: 50%; 
+    margin: 0 auto 15px; 
+    overflow: hidden; 
+    background: #333; 
+    border: 3px solid #ffa94d; 
+}
+
+.staff-img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    display: block; 
+}
+
+/* Card Content */
+.staff-name { 
+    font-size: 1.2rem; 
+    font-weight: bold; 
+    margin-bottom: 5px; 
+}
+
+.staff-id { 
+    display: inline-block; 
+    font-size: 0.75rem; 
+    font-weight: bold; 
+    padding: 3px 10px; 
+    border-radius: 20px; 
+    margin-bottom: 10px; 
+    color: #ffa94d;
+    background: #2b241a;
+}
+
+.staff-role { 
+    font-size: 0.9rem; 
+    font-weight: 600; 
+    margin-bottom: 12px; 
+    text-transform: uppercase; 
+    display: block; 
+    color: #ffa94d;
+}
+
+.staff-bio { 
+    font-size: 0.85rem; 
+    line-height: 1.4; 
+    opacity: 0.9; 
+    color: #ccc;
+}
+
+/* Responsive for Mobile */
+@media (max-width: 600px) {
+    .restaurant-logo {
+        position: relative;
+        display: block;
+        margin: 0 auto 10px;
+        left: 0;
+        top: 0;
+    }
+}</style>
+</head>
+<header>
+        <div class="logo"> <img src="L'ELITE.png" alt="logo"></div>
+        <div class="menu-toggle" id="mobile-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="booktable.html">table reservation</a></li>
+                <li><a href="orders.htm">Orders</a></li>
+                <li><a href="offers.html">Offers</a></li>
+                <li><a href="team.html">Staff</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="contact-us.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+<body>
+<div class="container">
+    <div class="staff-card">
+        <div class="staff-img-container">
+            <img src="staff1.jpeg" alt="General Manager" class="staff-img">
+        </div>
+        <div class="staff-name">Abdelrahman Tamer</div>
+        <span class="staff-id">ID: 20250533</span>
+        <span class="staff-role">General Manager</span>
+        <p class="staff-bio">Lead administrator overseeing all restaurant operations and staff scheduling.</p>
+    </div>
+
+    <div class="staff-card">
+        <div class="staff-img-container">
+            <img src="staff2.jpg" alt="Executive Chef" class="staff-img">
+        </div>
+        <div class="staff-name">Abdelrahman Ayaad</div>
+        <span class="staff-id">ID: 20250501</span>
+        <span class="staff-role">Executive Chef</span>
+        <p class="staff-bio">Master of culinary arts responsible for menu creation and kitchen management.</p>
+    </div>
+
+    <div class="staff-card">
+        <div class="staff-img-container">
+            <img src="staff3.png" alt="Floor Manager" class="staff-img">
+        </div>
+        <div class="staff-name">Abdelrahman Saudi</div>
+        <span class="staff-id">ID: 20250502</span>
+        <span class="staff-role">Floor Manager</span>
+        <p class="staff-bio">Ensures smooth front-of-house operations and high customer satisfaction.</p>
+    </div>
+
+    <div class="staff-card">
+        <div class="staff-img-container">
+            <img src="staff4.png" alt="Pastry Chef" class="staff-img">
+        </div>
+        <div class="staff-name">Abdelrahman Hamada</div>
+        <span class="staff-id">ID: 20250503</span>
+        <span class="staff-role">Pastry Chef</span>
+        <p class="staff-bio">Creating signature desserts and fresh baked breads daily.</p>
+    </div>
+
+    <div class="staff-card">
+        <div class="staff-img-container">
+            <img src="staff4.jpg" alt="Sous Chef" class="staff-img">
+        </div>
+        <div class="staff-name">Abdelrahman Hamam</div>
+        <span class="staff-id">ID: 20250571</span>
+        <span class="staff-role">Sous Chef</span>
+        <p class="staff-bio">Second in command in the kitchen, specializing in grill and prep work.</p>
+    </div>
+
+    <div class="staff-card">
+        <div class="staff-img-container">
+            <img src="staff5.jpg" alt="Head Waitress" class="staff-img">
+        </div>
+        <div class="staff-name">Omar Haddad</div>
+        <span class="staff-id">ID: 20250688</span>
+        <span class="staff-role">Head Waitress</span>
+        <p class="staff-bio">Expert in table service and training new staff for dining room excellence.</p>
+    </div>
+
+    <div class="staff-card">
+        <div class="staff-img-container">
+            <img src="staff7.jpg" alt="Receptionist" class="staff-img">
+        </div>
+        <div class="staff-name">Abdelrahman Mohamed</div>
+        <span class="staff-id">ID: 20250506</span>
+        <span class="staff-role">Receptionist</span>
+        <p class="staff-bio">Managing reservations and welcoming guests with a professional attitude.</p>
+    </div>
+
+    <div class="staff-card">
+        <div class="staff-img-container">
+            <img src="staff8.jpg" alt="Logistics Coordinator" class="staff-img">
+        </div>
+        <div class="staff-name">Azmi</div>
+        <span class="staff-id">ID: 20250507</span>
+        <span class="staff-role">Logistics Coordinator</span>
+        <p class="staff-bio">Handling inventory, supplies, and delivery coordination for the kitchen.</p>
+    </div>
+</div>
+
+</body>
+</html>

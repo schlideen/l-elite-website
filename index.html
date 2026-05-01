@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>home - L’ELITE</title>
+    <link id="theme-css" rel="stylesheet" href="morning.css">
+    <style>/* =========================================
+   1. الإعدادات العامة (General Styles)
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.container{
+   margin: auto;
+   
+   max-width: 1100px;
+}
+#about{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#about .title{
+    text-align: center;
+    margin-bottom: 4rem;
+}
+#about h2{
+    font-size:40px;
+}
+#about .title p{
+    color:bisque;
+    font-size: 14px;
+}
+#about .about-content{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+#about .about-content img{
+    width: 450px;
+}
+#about .about-content p{
+    margin-right: 7rem;
+    color:white;
+    font-size: 22px;
+    font-weight: 500;
+}
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* التعديل: جعلنا الخلفية صورة مع طبقة باهتة كما طلبت */
+    min-height: 100vh;
+}
+/*============================================
+ 1.Home page
+===============================================*/
+.home_pg{
+    background: linear-gradient(rgba(255, 255, 255, 0.068), rgba(255, 255, 255, 0.103)), 
+    url('img/home_bg.jpeg');
+    background-size: cover;
+    min-height: 100vh;
+}
+h1 {
+    color: #333;
+    font-size: 48px;
+    border-bottom: 3px solid #ff5a00;
+    padding-bottom: 5px;
+    text-align: center;
+    margin: 30px auto;
+    width: fit-content;
+}
+p{
+    color: #fff;
+}
+/*============================================
+ 1.menu page
+===============================================*/
+.order_pg{
+    background: linear-gradient(rgba(255, 255, 255, 0.411), rgba(255, 255, 255, 0.7)), 
+                url('img/gallery1.jpeg');
+    background-size: cover;
+    min-height: 100vh;
+}
+/* =========================================
+   2. الهيدر والقائمة (Header & Navigation)
+   ========================================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    
+}
+
+header img {
+    width: 60px;
+    margin-left: 20px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    padding: 10px 15px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+nav ul li a:hover {
+    background-color: #ff7023;
+    border-bottom: #ff5a00 3px solid;
+    color: white;
+    border-radius: 5px;
+}
+
+/* زرار المنيو للموبايل (Hamburger) */
+.menu-toggle {
+    display: none; /* مخفي في شاشات الكمبيوتر */
+    cursor: pointer;
+    order: -1; /* لجعله في بداية الهيدر */
+    margin-right: auto;
+}
+
+.menu-toggle .bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    background-color: #333;
+    transition: all 0.3s ease-in-out;
+}
+
+/* =========================================
+   3. محتوى الصفحة (Main Content - Iframe)
+   ========================================= */
+h2 {
+    color: #333;
+    font-size: 28px;
+    border-bottom: 3px solid #ff5a00;
+    padding-bottom: 5px;
+    text-align: center;
+    margin: 30px auto;
+    width: fit-content;
+}
+
+.order-container {
+    width: 95%;
+    max-width: 1200px;
+    height: 80vh;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    border: 1px solid #ddd;
+    margin: 0 auto 30px auto; /* توسيط الحاوية */
+}
+
+iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* =========================================
+   4. الفوتر (Footer)
+   ========================================= */
+footer {
+    background: #cccccc00;
+    color: #ffffff;
+    text-align: center;
+    padding: 15px;
+    font-size: 0.9rem;
+    width: 100%;
+}
+.home_main{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    height: 79vh;
+}
+span{
+    color: #ffd900;
+    font-weight: bold;
+    border-bottom: 3px solid #ff5a00;
+    padding-bottom: 5px;
+}
+.btn{
+    display:inline-block;
+    padding: 10px 20px;
+    color: white;
+    border:1px solid #ddd;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 15px;
+    transition: background-color 0.3s;
+}
+
+.btn:hover{
+    background-color: #db601d;
+
+}
+</style>
+</head>
+<body class="home_pg">
+    <!--Header Start-->
+    <header>
+        <div class="logo"> <img src="img/logo.png" alt="logo"></div>
+        <div class="menu-toggle" id="mobile-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </div>
+        <nav>
+            <ul>
+                <li><a href="index.html" style="color: aliceblue;">Home</a></li>
+                <li><a href="menu.html" style="color: aliceblue;">Menu</a></li>
+                <li><a href="booktable.html" style="color: aliceblue;">Table Reservation</a></li>
+                <li><a href="orders.htm" style="color: aliceblue;">Orders</a></li>
+                <li><a href="offers.html" style="color: aliceblue;">Offers</a></li>
+                <li><a href="team.html" style="color: aliceblue;">Staff</a></li>
+                <li><a href="reviews.html" style="color: aliceblue;">Reviews</a></li>
+              <li><a href="contact-us.html" style="color: aliceblue;">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!--Header End-->
+<main class="home_main">
+    <h1 style="color:white">Welcome To <span>Our Restaurant</span></h1>
+    <p class="p_home">Here you can find most delicacies food in the world.</p>
+    <a href="booktable.html" class="btn">Book a Table</a>
+</main>
+    <section id="about">
+    <div class="container">
+        <div class="title">
+            <h2 style="color: #ffffff;">L’ELITE History</h2>
+            <p>More than 15+ years of experience</p>
+        </div>
+        <div class="about-content">
+            <div>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Optio quae facilis
+                     nemo! Odit, dolore libero? Ipsam, non.
+                     Aperiam, in voluptate necessitatibus corporis enim molestiae minus officia
+                      exercitationem excepturi quam ullam.</p>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Optio quae facilis
+                     nemo! Odit, dolore libero? Ipsam, non.
+                     Aperiam, in voluptate necessitatibus corporis enim molestiae minus officia
+                      exercitationem excepturi quam ullam.</p>    
+                      <a href="menu.html" class="btn">GO to Menu</a>  
+            </div>
+            <img src="img/about_img.jpg" alt="About L’ELITE">
+        </div>
+    </div>
+</section>
+
+    </div>
+    <footer>
+         جميع الحقوق محفوظة © 2026 
+    </footer>
+    <script src="scriptt.js"></script>
+</body>
+</html>

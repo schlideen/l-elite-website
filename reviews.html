@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guest Reviews - L'ELITE</title>
+    <link rel="stylesheet" href="style.css">
+   <style> /* --- التنسيقات العامة --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0d0d0d;
+    background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://i.pinimg.com/1200x/24/1b/63/241b6313c32e68b48e63ec7824529a5e.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #fff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- الهيدر (روابط صغيرة وبجانب بعضها) --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    width: 100%;
+}
+
+header .logo img {
+    width: 130px;
+    filter: brightness(1.5);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 5px; /* مسافات ضيقة لجعلهم بجانب بعضهم */
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: bold;
+    padding: 6px 10px; /* حجم hover صغير */
+    transition: 0.3s;
+    font-size: 0.85rem; /* خط صغير */
+    border-radius: 4px;
+    display: inline-block;
+}
+
+nav ul li a:hover {
+    background-color: #ff7023;
+    color: white;
+}
+
+/* --- حاوية المراجعات --- */
+.reviews-container {
+    padding: 20px 5%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.gu2 {
+    font-family: 'Harlow Solid Italic', cursive, sans-serif;
+    font-size: 2.8rem;
+    color: #fff;
+    border-bottom: 3px solid #ff7023;
+    margin-bottom: 35px;
+    padding-bottom: 8px;
+}
+
+/* --- الإحصائيات (تعديل حجم النجوم ليكون مناسباً) --- */
+.stats-container {
+    width: 100%;
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 112, 35, 0.2);
+    backdrop-filter: blur(10px);
+    margin-bottom: 30px;
+}
+
+.big-number { font-size: 2.2rem; color: #ff7023; font-weight: bold; }
+.stat-card p { color: #aaa; font-size: 0.9rem; }
+
+/* النجوم في الإحصائيات (حجم متوسط ومناسب) */
+.stars { 
+    color: #FFD700; /* لون ذهبي */
+    font-size: 1.6rem; /* تم تصغير الحجم ليكون مناسباً وليس ضخماً */
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
+    margin-bottom: 5px;
+}
+
+/* --- المراجعات السابقة (التاريخ في أقصى اليمين) --- */
+.all-reviews { 
+    width: 100%; 
+    max-width: 1100px; 
+    margin-bottom: 30px; 
+}
+
+.review-item {
+    background: rgba(255, 255, 255, 0.07);
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    border-left: 4px solid #ff7023;
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between; /* دفع التاريخ لليمين والاسم لليسار */
+    align-items: center;
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+.user-name { font-weight: bold; font-size: 1.1rem; color: #fff; }
+.review-date { color: #888; font-size: 0.85rem; }
+
+/* --- فورم إضافة مراجعة (عريضة وقصيرة) --- */
+.form-container {
+    width: 95%; 
+    max-width: 1100px; 
+    background: rgba(10, 10, 10, 0);
+    padding: 25px 40px; 
+    border-radius: 20px;
+    border: 2px solid #ff7023;
+    box-shadow: 0 12px 35px rgba(255, 112, 35, 0.2);
+    margin: 15px auto;
+}
+
+.form-container h2 {
+    font-size: 1.8rem;
+    font-family: 'Harlow Solid Italic', sans-serif;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.subtitle { 
+    text-align: center; 
+    color: #888; 
+    margin-bottom: 20px; 
+    font-size: 0.85rem; 
+}
+
+.input-group-row {
+    display: flex;
+    gap: 15px;
+    align-items: flex-end;
+    margin-bottom: 12px;
+}
+
+.input-field {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* نجوم الفورم التفاعلية */
+.star-rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.star-rating input { display: none; }
+.star-rating label {
+    font-size: 1.8rem;
+    color: #333;
+    cursor: pointer;
+    transition: 0.3s;
+    line-height: 1;
+}
+
+.star-rating label:hover,
+.star-rating label:hover ~ label,
+.star-rating input:checked ~ label {
+    color: #ffffff;
+}
+
+.input-field label {
+    color: #ffffff;
+    margin-bottom: 6px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid #444;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 0.95rem;
+}
+
+textarea {
+    min-height: 70px; /* جعل الفورم قصيرة */
+    margin-bottom: 12px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(45deg, #000000,#f9732a, #fa5b06,#f9732a,#000000);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 112, 35, 0.4);
+}
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1); 
+    cursor: pointer;
+}
+
+@media (max-width: 900px) {
+    .input-group-row {
+        flex-direction: column;
+        gap: 12px;
+    }
+}</style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="L'ELITE.png" alt="L'ELITE logo">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="booktable.html">Table reservation</a></li>
+                <li><a href="orders.htm">Orders</a></li>
+                <li><a href="offers.html">Offers</a></li>
+                <li><a href="team.html">Staff</a></li>
+                <li><a href="reviews.html">Reviews</a></li>
+                <li><a href="contact-us.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="reviews-container">
+        <div class="gu">
+            <h1 class="gu2">GUEST REVIEWS</h1>
+        </div>
+
+        <section class="reviews-summary">
+            <div class="stats-container">
+                <div class="stat-card">
+                    <span class="big-number">4.9</span>
+                    <p>Overall Rating</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stars"><b><strong>★★★★★</strong></b></div>
+                    <p>Average Stars</p>
+                </div>
+                <div class="stat-card">
+                    <span class="big-number">97%</span>
+                    <p>Recommend Us</p>
+                </div>
+                <div class="stat-card">
+                    <span class="big-number">1.1K</span>
+                    <p>Total Reviews</p>
+                </div>
+            </div>
+        </section>
+        <section class="all-reviews">
+            <div class="review-item">
+                <div class="review-header">
+                    <span class="user-name">Azmy Ayman</span>
+                    <span class="review-date">2 days ago</span>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">Excellent restaurant.</p>
+            </div>
+
+            <div class="review-item">
+                <div class="review-header">
+                    <span class="user-name">Abdallah Ahmed</span>
+                    <span class="review-date">1 week ago</span>
+                </div>
+                <div class="review-stars">★★★★☆</div>
+                <p class="review-text">Amazing food.</p>
+                
+            </div>
+             <div class="review-item">
+                <div class="review-header">
+                    <span class="user-name">Samy Ashour</span>
+                    <span class="review-date">1 day ago</span>
+                </div>
+                <div class="review-stars">★★★★☆</div>
+                <p class="review-text">Good Stuff.</p>
+            </div>
+             <div class="review-item">
+                <div class="review-header">
+                    <span class="user-name">Amgad Mostafa</span>
+                    <span class="review-date">1 Month ago</span>
+                </div>
+                <div class="review-stars">★★★☆☆</div>
+                <p class="review-text">The food was good.</p>
+            </div>
+
+        </section>
+
+            <div class="form-container">
+                <h2>Share Your Experience</h2>
+                <p class="subtitle">Your feedback helps us grow and serve you better</p>
+                <form>
+                    <div class="input-group-row">
+                        <div class="input-field">
+                            <label>Your Name</label>
+                            <input type="text" placeholder="Enter your name">
+                        </div>
+                        <div class="input-field">
+                            <label>Visit Date</label>
+                            <input type="date">
+                        </div>
+                    </div>
+
+                    <div class="rating-input">
+                        <label>Your Rating</label>
+                        <div class="star-rating">
+                            <input type="radio" name="stars" id="star-5" value="5"><label for="star-5">★</label>
+                            <input type="radio" name="stars" id="star-4" value="4"><label for="star-4">★</label>
+                            <input type="radio" name="stars" id="star-3" value="3"><label for="star-3">★</label>
+                            <input type="radio" name="stars" id="star-2" value="2"><label for="star-2">★</label>
+                            <input type="radio" name="stars" id="star-1" value="1"><label for="star-1">★</label>
+                        </div>
+                    </div>
+
+                    <div class="input-field">
+                        <label>Your Review</label>
+                        <textarea placeholder="Tell us about your experience..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Submit Review</button>
+                </form>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

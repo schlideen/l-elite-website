@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <style>header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    
+}
+
+header img {
+    width: 60px;
+    margin-left: 20px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    padding: 10px 15px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+nav ul li a:hover {
+    background-color: #ff7023;
+    border-bottom: #ff5a00 3px solid;
+    color: white;
+    border-radius: 5px;
+}
+
+/* زرار المنيو للموبايل (Hamburger) */
+.menu-toggle {
+    display: none; /* مخفي في شاشات الكمبيوتر */
+    cursor: pointer;
+    order: -1; /* لجعله في بداية الهيدر */
+    margin-right: auto;
+}
+
+.menu-toggle .bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    background-color: #333;
+    transition: all 0.3s ease-in-out;
+}
+
+body{
+    margin: 0;
+    font-family: Arial;
+}
+
+#menu{
+    background: #f4f4f4;
+    padding: 5rem 0rem;
+}
+
+.title{
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+#menu h2{
+    font-size: 40px;
+    margin-bottom: 20px;
+    color: #383848;
+}
+
+.title p{
+    font-size: 14px;
+    color: #9a9a9a;
+    font-weight: 600;
+}
+
+#menu .menu-items{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.menu-items-left,
+.menu-items-right{
+    width: 50%;
+}
+
+.menu-item{
+    display:flex;
+    align-items:center;
+    margin:20px;
+    padding:10px;
+    border-radius:10px;
+    transition:0.3s}
+
+.menu-item:hover{
+    background:#fff;
+    transform:scale(1.03);
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    cursor:pointer;
+}
+
+#menu .menu-items .menu-item img{
+    width: 80px;
+    border-radius: 50%;
+    margin-right: 20px;
+}
+
+#menu .menu-items .menu-item h3{
+    color: #383848;
+    border-bottom: 1px dashed #c2bdbd;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    position: relative;
+}
+
+.price{
+    margin-left: 10px;
+    white-space: nowrap;
+    color: #e1a727;
+}
+
+#menu .button{
+    background: #e4b95b;
+    display: block;
+    color: #fff;
+    margin: 20px auto 0;
+    cursor: pointer;
+    border: none;
+    border-radius: 30px ;
+    padding: 10px 20px;
+    text-align: center;
+}
+
+.button:hover{
+    background-color:#383848 ;
+    
+}</style>
+    <title>Menu - L’ELITE</title>
+</head>
+<body>
+
+<header> 
+    <div class="logo">
+        <img src="img/logo.png" alt="logo">
+    </div>
+
+    <div class="menu-toggle" id="mobile-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="booktable.html">Table Reservation</a></li>
+            <li><a href="orders.htm">Orders</a></li>
+            <li><a href="offers.html">Offers</a></li>
+            <li><a href="team.html">Staff</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="contact-us.html">Contact Us</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section id="menu">
+    <div class="container">
+        
+        <div class="title">
+            <h2>Our Menu</h2>
+            <p>Order your meal now</p>
+        </div>
+
+            <div class="menu-items">
+
+                <div class="menu-items-left">
+
+                    <div class="menu-item">
+                        <img src="img bedo/dish1.jpg" alt="Penne Alfredo">
+                        <div>
+                            <h3>Penne Alfredo<span class="price">EGP 414.00</span></h3>
+                            <p>Chicken , mashroom & white sauce</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <img src="img bedo/dish2.jpg" alt="Picattta">
+                        <div>
+                            <h3>Picattta<span class="price">EGP 690.00</span></h3>
+                            <p>Chicken piccata, mushroom sauce, served with vegetables and basmati rice</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <img src="img bedo/dish3.jpg" alt="Mushroom Cream Soup">
+                        <div>
+                            <h3>Mushroom Cream Soup<span class="price">EGP 213.00</span></h3>
+                            <p>Mushroom soup</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <img src="img bedo/dish4.jpg" alt="Spaghetti Pomodoro Basilico">
+                        <div>
+                            <h3>Spaghetti Pomodoro Basilico<span class="price">EGP 245.00</span></h3>
+                            <p>Pesto and tomato sauce</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="menu-items-right">
+
+                    <div class="menu-item">
+                        <img src="img bedo/dish5.jpg" alt="Al Pollo Pizza">
+                        <div>
+                            <h3>Al Pollo Pizza<span class="price">EGP 480.00</span></h3>
+                            <p>Marinated chicken slices, rosemary, tomatoes, oregano, virgin olive oil and mozzarella cheese</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <img src="img bedo/dish6.jpg" alt="Salmon Cream Cheese Sandwich">
+                        <div>
+                            <h3>Salmon Cream Cheese Sandwich<span class="price">EGP 477.00</span></h3>
+                            <p>Smoked salmon, cream cheese, capers, onion and rocca leaves</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <img src="img bedo/dish7.jpg" alt="Margherita Pizza">
+                        <div>
+                            <h3>Margherita Pizza<span class="price">EGP 512.00</span></h3>
+                            <p>Oregano, mozzarella cheese, virgin olive oil and tomato sauce</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-item">
+                        <img src="img bedo/dish8.jpg" alt="IL Mulino Clubs Sandwich">
+                        <div>
+                            <h3>IL Mulino Clubs Sandwich<span class="price">EGP 426.00</span></h3>
+                            <p>Grilled chicken slices, smoked beef bacon, emmental cheese, boiled eggs, sliced tomatoes, lettuce and mayonnaise in a brown toast. Served with fries</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+            <button class="button" onclick="window.open('https://www.talabat.com/egypt/restaurant/693609/il-mulino-6th-of-october--dahshur-road?aid=7990','_blank')">Tap for Full menu</button>
+    </div>
+</section>
+
+</body>
+</html>
